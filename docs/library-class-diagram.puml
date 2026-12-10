@@ -1,142 +1,166 @@
-classDiagram
+@startuml
+title Library Management System - Class Diagram
 
-class LibraryItem {
-<<abstract>>
-+String id
-+String title
-+boolean available
-+borrow()
-+returnItem()
+abstract class LibraryItem {
+    - id: String
+    - title: String
+    - available: boolean
+    + borrow()
+    + returnItem()
 }
 
 class Book {
-+String author
-+String ISBN
+    - author: String
+    - ISBN: String
 }
 
 class DVD {
-+String director
-+int duration
+    - director: String
+    - duration: int
 }
 
 LibraryItem <|-- Book
 LibraryItem <|-- DVD
 
 class Member {
-+String memberId
-+String name
-+borrowItem()
-+returnItem()
+    - memberId: String
+    - name: String
+    + borrowItem()
+    + returnItem()
 }
 
 class BorrowingService {
--FeeCalculationStrategy feeStrategy
--BookRepository repository
-+borrowItem()
-+returnItem()
-+calculateLateFee()
+    - feeStrategy: FeeCalculationStrategy
+    - repository: BookRepository
+    + borrowItem()
+    + returnItem()
+    + calculateLateFee()
 }
 
 Member --> BorrowingService
 BorrowingService --> LibraryItem
 
-class FeeCalculationStrategy {
-<<interface>>
-+calculateFee()
+interface FeeCalculationStrategy {
+    + calculateFee()
 }
 
 class RegularMemberFeeStrategy {
-+calculateFee()
+    + calculateFee()
 }
 
 class PremiumMemberFeeStrategy {
-+calculateFee()
+    + calculateFee()
 }
 
 FeeCalculationStrategy <|.. RegularMemberFeeStrategy
 FeeCalculationStrategy <|.. PremiumMemberFeeStrategy
 BorrowingService --> FeeCalculationStrategy
 
-class LibraryItemFactory {
-<<factory>>
-+createItem(type)
+class LibraryItemFactory <<Factory>> {
+    + createItem(type): LibraryItem
 }
 
 LibraryItemFactory ..> LibraryItem
 LibraryItemFactory ..> Book
 LibraryItemFactory ..> DVD
 
-class BookRepository {
-<<interface>>
-+save(book)
-+findById(id)
-+delete(id)
+interface BookRepository {
+    + save(book)
+    + findById(id)
+    + delete(id)
 }
 
 class DatabaseBookRepository {
-+save(book)
-+findById(id)
-+delete(id)
+    + save(book)
+    + findById(id)
+    + delete(id)
 }
 
 BookRepository <|.. DatabaseBookRepository
 BorrowingService --> BookRepository
 
 class BookAvailabilitySubject {
-+attach(observer)
-+detach(observer)
-+notifyObservers()
+    + attach(observer)
+    + detach(observer)
+    + notifyObservers()
 }
 
-class MemberObserver {
-<<interface>>
-+update(book)
+interface MemberObserver {
+    + update(book)
 }
 
 class EmailNotificationObserver {
-+update(book)
+    + update(book)
 }
 
 MemberObserver <|.. EmailNotificationObserver
 BookAvailabilitySubject --> MemberObserver
 
 class ExternalBookApiClient {
-+getBookData()
+    + getBookData()
 }
 
 class BookInformationAdapter {
-+getBookDetails()
+    + getBookDetails(): Book
 }
 
 BookInformationAdapter --> ExternalBookApiClient
 BookInformationAdapter ..> Book
 
-class Command {
-<<interface>>
-+execute()
+interface Command {
+    + execute()
 }
 
 class BorrowBookCommand {
-+execute()
+    + execute()
 }
 
 class ReturnBookCommand {
-+execute()
+    + execute()
 }
 
 class ReserveBookCommand {
-+execute()
+    + execute()
 }
 
 Command <|.. BorrowBookCommand
 Command <|.. ReturnBookCommand
 Command <|.. ReserveBookCommand
 
-class ApplicationConfig {
-<<singleton>>
--ApplicationConfig instance
-+getInstance()
-+getDatabaseURL()
+class ApplicationConfig <<Singleton>> {
+    - instance: ApplicationConfig
+    + getInstance(): ApplicationConfig
+    + getDatabaseURL(): String
 }
 
 BorrowingService --> ApplicationConfig
+
+note right of FeeCalculationStrategy
+    Strategy Pattern
+end note
+
+note right of LibraryItemFactory
+    Factory Method Pattern
+end note
+
+note right of BookRepository
+    Repository Pattern
+end note
+
+note right of BookAvailabilitySubject
+    Observer Pattern
+end note
+
+note right of BookInformationAdapter
+    Adapter Pattern
+end note
+
+note right of Command
+    Command Pattern
+end note
+
+note right of ApplicationConfig
+    Singleton Pattern
+end note
+
+@enduml

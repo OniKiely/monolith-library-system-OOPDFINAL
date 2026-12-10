@@ -1,0 +1,43 @@
+The Library Management System allows librarians and members to manage books,
+borrowing, returns, and late fees through one deployable application.
+
+Functional Requirements:
+- Users can search for books.
+- Librarians can add books.
+- Members can borrow available books.
+- Members can return books.
+- The system calculates overdue fees.
+
+Non-functional requirements:
+- The application should be maintainable.
+- Errors should be handled safely.
+- The system should respond quickly.
+- Important operations should have automated tests.
+- The application should be easy to run from the README.
+
+Design patterns to use:
+Strategy - Different late-fee calculations
+    Problem it solves:
+    Different members may have different late-fee rules. Placing all
+    fee calculations inside one class would create many conditional statements.
+Factory Method - Creating different types of library items
+    Problem it solves:
+    The system needs to create different types of library items, such as books, DVDs, and journals.
+Repository - Abstracting database access
+    Problem it solves:
+    Business logic should not directly depend on database queries or file storage.
+Observer - Notifying users when a reserved book becomes available
+    Problem it solves:
+    Members need to be notified when a reserved book becomes available.
+Singleton - Shared application configuration or logging
+    Problem it solves:
+    The application needs one shared configuration or logging object.
+Adapter - Connecting to an external book-information API
+    Problem it solves:
+    An external book-information API may return data in a format that does not match the application’s internal format.
+Command - Representing borrow, return, and reserve operations
+    Problem it solves:
+    Actions such as borrowing, returning, and reserving books need to be represented and processed consistently.
+
+- all input and output for the program should be done only through the terminal
+

@@ -1,0 +1,4 @@
+Refactored placement of brackets across whole program as well breaking up single lines of
+code into multiple lines to make program more readable
+
+Implemented a feature to view all current loans and when they are due
