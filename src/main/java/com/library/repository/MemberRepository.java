@@ -1,0 +1,10 @@
+package main.java.com.library.repository;
+
+import main.java.com.library.model.Member;
+
+import java.util.Optional;
+
+public interface MemberRepository {
+    void save(Member member);
+    Optional<Member> findById(String id);
+}

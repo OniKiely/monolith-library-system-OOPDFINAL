@@ -1,0 +1,142 @@
+classDiagram
+
+class LibraryItem {
+<<abstract>>
++String id
++String title
++boolean available
++borrow()
++returnItem()
+}
+
+class Book {
++String author
++String ISBN
+}
+
+class DVD {
++String director
++int duration
+}
+
+LibraryItem <|-- Book
+LibraryItem <|-- DVD
+
+class Member {
++String memberId
++String name
++borrowItem()
++returnItem()
+}
+
+class BorrowingService {
+-FeeCalculationStrategy feeStrategy
+-BookRepository repository
++borrowItem()
++returnItem()
++calculateLateFee()
+}
+
+Member --> BorrowingService
+BorrowingService --> LibraryItem
+
+class FeeCalculationStrategy {
+<<interface>>
++calculateFee()
+}
+
+class RegularMemberFeeStrategy {
++calculateFee()
+}
+
+class PremiumMemberFeeStrategy {
++calculateFee()
+}
+
+FeeCalculationStrategy <|.. RegularMemberFeeStrategy
+FeeCalculationStrategy <|.. PremiumMemberFeeStrategy
+BorrowingService --> FeeCalculationStrategy
+
+class LibraryItemFactory {
+<<factory>>
++createItem(type)
+}
+
+LibraryItemFactory ..> LibraryItem
+LibraryItemFactory ..> Book
+LibraryItemFactory ..> DVD
+
+class BookRepository {
+<<interface>>
++save(book)
++findById(id)
++delete(id)
+}
+
+class DatabaseBookRepository {
++save(book)
++findById(id)
++delete(id)
+}
+
+BookRepository <|.. DatabaseBookRepository
+BorrowingService --> BookRepository
+
+class BookAvailabilitySubject {
++attach(observer)
++detach(observer)
++notifyObservers()
+}
+
+class MemberObserver {
+<<interface>>
++update(book)
+}
+
+class EmailNotificationObserver {
++update(book)
+}
+
+MemberObserver <|.. EmailNotificationObserver
+BookAvailabilitySubject --> MemberObserver
+
+class ExternalBookApiClient {
++getBookData()
+}
+
+class BookInformationAdapter {
++getBookDetails()
+}
+
+BookInformationAdapter --> ExternalBookApiClient
+BookInformationAdapter ..> Book
+
+class Command {
+<<interface>>
++execute()
+}
+
+class BorrowBookCommand {
++execute()
+}
+
+class ReturnBookCommand {
++execute()
+}
+
+class ReserveBookCommand {
++execute()
+}
+
+Command <|.. BorrowBookCommand
+Command <|.. ReturnBookCommand
+Command <|.. ReserveBookCommand
+
+class ApplicationConfig {
+<<singleton>>
+-ApplicationConfig instance
++getInstance()
++getDatabaseURL()
+}
+
+BorrowingService --> ApplicationConfig
